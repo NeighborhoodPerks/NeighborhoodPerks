@@ -609,3 +609,4 @@ p { margin: 0 0 1em; }
 .also .btn-row { margin-top: 24px; }
 @media (max-width: 760px) { .also { grid-template-columns: 1fr; } }
 .pro-line { margin: 32px 0 0; text-align: center; color: var(--ink-soft); }
+#save, #how-it-works { scroll-margin-top: 32px; }
