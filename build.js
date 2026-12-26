@@ -10,7 +10,7 @@ const path = require("path");
 
 const ROOT = __dirname;
 const SRC = path.join(ROOT, "src");
-const OUT = path.join(ROOT, "dist");
+const OUT = path.join(ROOT, process.env.OUT_DIR || "dist");
 const SITE = "https://neighborhoodperks.com";
 
 const BIZ = {
@@ -29,6 +29,14 @@ const scenes = require("./src/scenes.js");
 const fees = require("./lib/fees.cjs");
 const FEE_TOP = fees.FEE_TIERS[0].percent;
 
+// Screen Day (homepage). Leave date and price empty while collecting homes; fill in both once a
+// pro has agreed and the homepage switches to the dated version. e.g. "Saturday, January 23", "$35 a screen"
+const SCREEN_DAY = { ...require("./src/screenday.json"), ...JSON.parse(process.env.SCREENDAY || "{}") };
+if (!SCREEN_DAY.date !== !SCREEN_DAY.price) throw new Error("src/screenday.json: set both date and price, or neither");
+
+// Header and phone-bar button; a page can set its own with "cta" in its front matter
+const CTA = ["/book/", "Book a service"];
+
 const NAV = [
   ["/services/", "Services"],
   ["/#how-it-works", "How it works"],
@@ -37,7 +45,7 @@ const NAV = [
   ["/contact/", "Contact"],
 ];
 
-function header(current) {
+function header(current, cta) {
   const links = NAV.map(([href, label]) => {
     const cur = href === current ? ' aria-current="page"' : "";
     return `<a href="${href}"${cur}>${label}</a>`;
@@ -56,14 +64,14 @@ function header(current) {
     <div class="header-cta">
       <a class="header-phone" href="${BIZ.phone_href}">${BIZ.phone}</a>
       <a class="header-signin" href="/signin/" data-account-link>Sign in</a>
-      <a class="btn btn-primary" href="/book/">Book a service</a>
+      <a class="btn btn-primary" href="${(cta || CTA)[0]}">${(cta || CTA)[1]}</a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><span class="bars"></span><span class="sr-only">Menu</span></button>
     </div>
   </div>
 </header>`;
 }
 
-function footer() {
+function footer(cta) {
   return `<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -78,11 +86,9 @@ function footer() {
       <div>
         <h4>Services</h4>
         <ul>
-          <li><a href="/services/house-cleaning/">House cleaning</a></li>
-          <li><a href="/services/window-rescreening/">Window re-screening</a></li>
+          <li><a href="/#save">Window Screen Day</a></li>
           <li><a href="/services/dog-walking/">Dog walking</a></li>
-          <li><a href="/services/pet-sitting/">Pet sitting</a></li>
-          <li><a href="/services/#coming-soon">Coming soon</a></li>
+          <li><a href="/services/#vote">Ask for another service</a></li>
         </ul>
       </div>
       <div>
@@ -114,7 +120,7 @@ function footer() {
 </footer>
 <div class="mobile-bar">
   <a class="btn btn-ghost" href="${BIZ.phone_href}">${icons.phone} Call</a>
-  <a class="btn btn-primary" href="/book/">Book a service</a>
+  <a class="btn btn-primary" href="${(cta || CTA)[0]}">${(cta || CTA)[1]}</a>
 </div>`;
 }
 
@@ -213,11 +219,11 @@ function page(meta, body) {
 </head>
 <body class="${meta.app ? "app-page" : "has-mobile-bar"}">
 <a class="sr-only" href="#main">Skip to content</a>
-${header(meta.nav || meta.path)}
+${header(meta.nav || meta.path, meta.cta)}
 <main id="main">
 ${body}
 </main>
-${meta.app ? "" : footer()}
+${meta.app ? "" : footer(meta.cta)}
 <script src="/assets/site.js?v=${VERSION}" defer></script>${(meta.js || []).map((j) => `\n<script src="${j}${j.startsWith("/assets/vendor/") ? "" : `?v=${VERSION}`}" defer></script>`).join("")}
 </body>
 </html>
@@ -226,6 +232,10 @@ ${meta.app ? "" : footer()}
 
 function fill(html) {
   return html
+    .replace(/\{\{if:day\}\}([\s\S]*?)\{\{else\}\}([\s\S]*?)\{\{end\}\}/g, (_, set, open) => (SCREEN_DAY.date ? set : open))
+    .replace(/\{\{day\}\}/g, () => SCREEN_DAY.date)
+    .replace(/\{\{day_price\}\}/g, () => SCREEN_DAY.price)
+    .replace(/\{\{homes\}\}/g, String(SCREEN_DAY.homes_needed))
     .replace(/\{\{icon:([a-z0-9-]+)\}\}/g, (_, n) => {
       if (!icons[n]) throw new Error("Unknown icon: " + n);
       return icons[n];

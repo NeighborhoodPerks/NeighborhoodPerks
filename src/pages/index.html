@@ -1,18 +1,14 @@
-<!--{"title": "Neighborhood Perks | Home Services in Carmel Valley, San Diego", "description": "Vetted local home-service pros for Carmel Valley, Torrey Highlands and nearby San Diego neighborhoods. Book together with your neighbors and get group pricing.", "path": "/"}-->
+<!--{"title": "Window Screen Day in Torrey Highlands | Neighborhood Perks", "description": "Torn window screens? Join your Torrey Highlands neighbors for Screen Day: one local pro, one trip, several homes. Save a spot free and pay only when your screens are done.", "path": "/", "cta": ["#save", "Save my spot"]}-->
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1>Home services, at a <em>neighborhood</em> price.</h1>
-      <p class="lede">We vet local pros and book them for your whole street. You get reliable service at a group rate, and you don't have to call around.</p>
+      <h1>Torn window screens? Fix them with the <em>whole street.</em></h1>
+      {{if:day}}<p class="lede"><strong>Screen Day is {{day}}.</strong> One local pro comes to Torrey Highlands and re-screens several homes in the same trip, at {{day_price}}.</p>{{else}}<p class="lede">On Screen Day, one local pro comes to Torrey Highlands and re-screens several homes in the same trip. We set the date once {{homes}} homes are in.</p>{{end}}
       <div class="btn-row">
-        <a class="btn btn-primary" href="/book/">Book a service {{icon:arrow}}</a>
-        <a class="btn btn-ghost" href="/services/">See what's available</a>
+        <a class="btn btn-primary" href="#save">Save my spot {{icon:arrow}}</a>
+        <a class="btn btn-ghost" href="#how-it-works">How it works</a>
       </div>
-      <ul class="hero-trust">
-        <li>{{icon:shield}} Vetted local pros</li>
-        <li>{{icon:users}} Group pricing</li>
-        <li>{{icon:clock}} Open 7 days</li>
-      </ul>
+      <p class="hero-note">Free to join. You pay when your screens are done.</p>
     </div>
 
     <div class="hero-art">
@@ -100,129 +96,91 @@
       </svg>
 
       <div class="hero-card one">
-        <span class="ico tint-green">{{icon:shield}}</span>
-        <span><strong>Vetted local pros</strong>Every provider screened by us</span>
+        <span class="ico tint-green">{{icon:users}}</span>
+        <span><strong>{{homes}} homes make a Screen Day</strong>Ask next door to join you</span>
       </div>
       <div class="hero-card two">
-        <span class="ico tint-coral">{{icon:users}}</span>
-        <span><strong>Book with neighbors</strong>Better rates, booked together</span>
+        <span class="ico tint-coral">{{icon:clock}}</span>
+        {{if:day}}<span><strong>{{day}}</strong>{{day_price}}</span>{{else}}<span><strong>Date and price by text</strong>Then you say yes or no</span>{{end}}
       </div>
     </div>
   </div>
 </section>
 
-<section class="section band-green" id="how-it-works">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <h2>Book in a minute. We handle the rest.</h2>
-      <p class="lede">No accounts and no digging through review sites. See the pros we trust in your neighborhood and book one in a minute.</p>
-    </div>
-    <ol class="route reveal">
-      <li><h3>Tell us where you live</h3><p>Enter your ZIP or pick your neighborhood, and we'll show you the vetted pros who work there.</p></li>
-      <li><h3>Pick your pro and a time</h3><p>Compare pros, their prices and their real open times, then book the one you like. They hear about it right away.</p></li>
-      <li><h3>They show up and do it right</h3><p>Move or cancel any time with your private link, and we stay your point of contact the whole way.</p></li>
-    </ol>
-    <div class="btn-row mt-l">
-      <a class="btn btn-light" href="/book/">Book a service</a>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="services">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <h2>Start with the jobs everyone on your street needs.</h2>
-    </div>
-    <div class="photo-cards">
-      <article class="photo-card reveal">
-        <a class="photo-card-img" href="/services/window-rescreening/"><img src="/assets/photos/window-rescreening.jpg" alt="A butterfly resting on a window screen at sunset" width="900" height="675" loading="lazy"></a>
-        <h3><a href="/services/window-rescreening/">Window re-screening</a></h3>
-        <p>Torn, faded or missing screens replaced with fresh, tight-fitting ones. It's the classic job a whole street can do at once.</p>
-        <div class="btn-row"><a class="btn btn-dark" href="/book/?service=Window%20re-screening">Book re-screening</a><a class="text-link" href="/services/window-rescreening/">Details</a></div>
-      </article>
-      <article class="photo-card reveal">
-        <a class="photo-card-img" href="/services/dog-walking/"><img src="/assets/photos/dog-walking.jpg" alt="A golden retriever out on a walk" width="900" height="675" loading="lazy"></a>
-        <h3><a href="/services/dog-walking/">Dog walking</a></h3>
-        <p>Reliable local walkers who show up on schedule, so your dog gets out even on your busiest days.</p>
-        <div class="btn-row"><a class="btn btn-dark" href="/book/?service=Pet%20walking">Book a walk</a><a class="text-link" href="/services/dog-walking/">Details</a></div>
-      </article>
-      <article class="photo-card reveal">
-        <a class="photo-card-img" href="/services/house-cleaning/"><img src="/assets/photos/house-cleaning.jpg" alt="A woman mopping the floor of a bright living room" width="900" height="675" loading="lazy"></a>
-        <h3><a href="/services/house-cleaning/">House cleaning</a></h3>
-        <p>Regular cleans, one-time detailed cleans and deep cleans from a professional cleaning team, priced by the size of your home.</p>
-        <div class="btn-row"><a class="btn btn-dark" href="/book/?service=house-cleaning">Book a cleaning</a><a class="text-link" href="/services/house-cleaning/">Details</a></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section band-paper" id="vote">
+<section class="section" id="save">
   <div class="wrap vote">
     <div class="reveal">
-      <h2>Help decide what we add next.</h2>
-      <p class="lede">We launch a service once enough neighbors ask for it. That's how we lock in a group rate from day one. Pick the ones you'd use and we'll let you know when they open.</p>
-      <p class="muted">Landscaping, pool service and window cleaning are the most asked-for so far.</p>
+      <h2>Save your spot.</h2>
+      {{if:day}}<p class="lede">Tell us roughly how many screens you have. We'll text you to confirm your time on {{day}}.</p>{{else}}<p class="lede">Tell us roughly how many screens you have. When {{homes}} homes are in, we'll text you the date and the price per screen. You decide then.</p>{{end}}
+      <p>Rather just text? Send your street and number of screens to <a href="sms:+16197363618">{{phone}}</a>.</p>
+      <img class="save-photo" src="/assets/photos/window-rescreening.jpg" alt="A moth resting on a window screen at sunset" width="900" height="675" loading="lazy">
     </div>
-    <form class="form-card reveal" name="service-vote" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_website" data-success="Thanks! Your vote is in. We'll email you as soon as those services launch in your neighborhood.">
-      <input type="hidden" name="form-name" value="service-vote">
+    <form class="form-card reveal" name="screen-day" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_website" data-success="You're on the list. We'll text you about Screen Day. If a neighbor has torn screens too, send them this page.">
+      <input type="hidden" name="form-name" value="screen-day">
       <p class="hp"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
-      <fieldset class="vote-options">
-        <legend class="label" style="font-weight:700;margin-bottom:12px">I'd book…</legend>
-        <label><input type="checkbox" name="services[]" value="Window cleaning"><span>Window cleaning</span></label>
-        <label><input type="checkbox" name="services[]" value="Gutter cleaning"><span>Gutter cleaning</span></label>
-        <label><input type="checkbox" name="services[]" value="Landscaping"><span>Landscaping</span></label>
-        <label><input type="checkbox" name="services[]" value="Pool service"><span>Pool service</span></label>
-        <label><input type="checkbox" name="services[]" value="Pet grooming"><span>Pet grooming</span></label>
-        <label><input type="checkbox" name="services[]" value="Pet treats"><span>Pet treats</span></label>
-        <label><input type="checkbox" name="services[]" value="Auto detailing"><span>Auto detailing</span></label>
-        <label><input type="checkbox" name="services[]" value="Mobile maintenance"><span>Mobile maintenance</span></label>
-        <label><input type="checkbox" name="services[]" value="Mobile mechanic"><span>Mobile mechanic</span></label>
-        <label><input type="checkbox" name="services[]" value="Plumbing"><span>Plumbing</span></label>
-        <label><input type="checkbox" name="services[]" value="Electrical"><span>Electrical</span></label>
-        <label><input type="checkbox" name="services[]" value="Tutoring"><span>Tutoring</span></label>
-        <label><input type="checkbox" name="services[]" value="Babysitting"><span>Babysitting</span></label>
-      </fieldset>
       <div class="form-grid">
-        <div class="field"><label for="v-email">Email</label><input id="v-email" type="email" name="email" autocomplete="email" required></div>
-        <div class="field"><label for="v-hood">Neighborhood</label><input id="v-hood" name="neighborhood" placeholder="e.g. Carmel Valley"></div>
+        <div class="field"><label for="s-name">First name</label><input id="s-name" name="name" autocomplete="given-name" required></div>
+        <div class="field"><label for="s-phone">Mobile number</label><input id="s-phone" type="tel" name="phone" autocomplete="tel" required></div>
+        <div class="field"><label for="s-street">Your street</label><input id="s-street" name="street" required></div>
+        <div class="field"><label for="s-count">How many screens?</label>
+          <select id="s-count" name="screens"><option>1 to 3</option><option>4 to 8</option><option>9 or more</option><option>Not sure yet</option></select></div>
       </div>
+      {{if:day}}{{else}}<fieldset class="vote-options save-days">
+        <legend class="label">Which days suit you?</legend>
+        <label><input type="checkbox" name="days[]" value="Saturday"><span>Saturday</span></label>
+        <label><input type="checkbox" name="days[]" value="Sunday"><span>Sunday</span></label>
+        <label><input type="checkbox" name="days[]" value="Weekday"><span>A weekday</span></label>
+      </fieldset>{{end}}
+      <div class="field"><label for="s-next">What else needs doing at home? <span class="hint">(optional)</span></label><input id="s-next" name="also_needs" placeholder="e.g. window cleaning"></div>
       <div class="form-foot">
-        <button class="btn btn-primary" type="submit">Count my vote</button>
-        <p>No spam. We'll only email you about launches.</p>
+        <button class="btn btn-primary" type="submit">Save my spot</button>
+        <p>By saving a spot, you agree to texts about Screen Day. No card needed.</p>
       </div>
       <div class="form-status" role="status" aria-live="polite"></div>
     </form>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap pair">
-    <div class="reveal">
-      <h2>One trusted number for everything around the house.</h2>
-      <p class="lede">We're local, we answer the phone, and we only work with pros we'd send to our own homes.</p>
-      <div class="btn-row mt-m">
-        <a class="btn btn-dark" href="/about/">Our story</a>
-        <a class="text-link" href="{{phone_href}}">Call or text {{phone}}</a>
-      </div>
+<section class="section band-green" id="how-it-works">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>One pro, one trip, {{homes}} homes or more.</h2>
     </div>
-    <dl class="defs reveal">
-      <div><dt>Vetted pros</dt><dd>Every pro is reviewed by us before they join, and we stay your point of contact after the job.</dd></div>
-      <div><dt>Prices up front</dt><dd>You'll know the price before anyone shows up.</dd></div>
-      <div><dt>Your schedule</dt><dd>Pick a time that works for you, seven days a week.</dd></div>
-      <div><dt>A real local team</dt><dd>Call, text or email us. You'll talk to us, not a call center.</dd></div>
-    </dl>
+    <ol class="route reveal">
+      <li><h3>Save a spot</h3><p>Leave your street and a rough screen count. A guess is fine.</p></li>
+      {{if:day}}<li><h3>We confirm your time</h3><p>We text you an arrival window for {{day}}.</p></li>{{else}}<li><h3>We set the day</h3><p>At {{homes}} homes we text you the date and the price per screen. Say no and that's the end of it.</p></li>{{end}}
+      <li><h3>Your screens get done</h3><p>The pro puts new mesh in the frames you already have. You pay once the work is finished.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="section-tight">
-  <div class="wrap">
-    <div class="pro-band pro-band-plain reveal">
-      <div>
-        <h2>Fill your calendar, one street at a time.</h2>
-        <p>Do home-service work in Carmel Valley or nearby? Get grouped jobs with less driving and no money spent on ads. Free to join; we take {{fee}}% or less, only when you get paid.</p>
-        <a class="btn btn-light mt-s" href="/providers/">See how it works for pros</a>
-      </div>
-      <div class="pro-band-art">{{scene:providers}}</div>
+<section class="section">
+  <div class="wrap pair">
+    <div class="reveal">
+      <h2>Two torn screens shouldn't cost you a whole visit.</h2>
+      <p class="lede">Mobile screen companies often charge a minimum to come out, so a small job can cost far more than the screens.</p>
+      <p>On Screen Day the pro makes one trip for several homes. That's what we use to ask for a better price for all of you.</p>
+    </div>
+    <div class="receipt reveal">
+      <h3>Two screens, booked alone</h3>
+      <p class="r-sub">One San Diego company's price list</p>
+      <dl>
+        <div><dt>2 screens at $45</dt><dd>$90</dd></div>
+        <div><dt>Minimum for a visit</dt><dd>$145</dd></div>
+        <div class="r-total"><dt>You'd pay</dt><dd>$145</dd></div>
+      </dl>
+      <p class="r-note">Published prices, checked December 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section band-paper">
+  <div class="wrap also">
+    <a class="photo-card-img" href="/services/dog-walking/"><img src="/assets/photos/dog-walking.jpg" alt="A golden retriever out on a walk" width="900" height="675"></a>
+    <div class="reveal">
+      <h2>Dog need a walk? You can book that today.</h2>
+      <p class="lede">30 minutes, $30, around Torrey Highlands, Carmel Valley and the neighborhoods next door. Pick a time online.</p>
+      <div class="btn-row"><a class="btn btn-dark" href="/book/?service=pet-walking">Book a walk</a><a class="text-link" href="/services/dog-walking/">How walks work</a></div>
     </div>
   </div>
 </section>
@@ -235,24 +193,24 @@
     </div>
     <div class="qa-list">
       <details>
-        <summary>How does group pricing work?</summary>
-        <p>A pro's biggest hidden cost is driving between jobs. When several homes on the same street or in the same neighborhood book the same service, the pro can do them all in one trip. We pass those savings on to you as a group rate.</p>
+        <summary>What will it cost?</summary>
+        {{if:day}}<p>{{day_price}}. If a frame is bent or a screen is an unusual size, the pro tells you the price before starting on it.</p>{{else}}<p>We're agreeing a price per screen with the pro now, and we'll text it to you before you commit to anything. Saving a spot is free.</p>{{end}}
       </details>
       <details>
-        <summary>Do I need my neighbors to sign up too?</summary>
-        <p>No. Book on your own and we'll fit you in with other bookings nearby. If you'd like to bring neighbors along, mention them when you book.</p>
+        <summary>What if fewer than {{homes}} homes join?</summary>
+        <p>We'll text you and tell you. You can wait for the next Screen Day or drop out, and you won't owe anything.</p>
       </details>
       <details>
-        <summary>Which neighborhoods do you serve?</summary>
-        <p>We're based in Torrey Highlands and serve Carmel Valley and the surrounding neighborhoods, including Pacific Highlands Ranch, Del Mar Mesa and Torrey Hills. Not sure if you're covered? Give us a call.</p>
+        <summary>Who does the work?</summary>
+        <p>A local screen company, not us. Before we book them we check their insurance, and their contractor license where the job needs one. We'll text you their name along with the date.</p>
       </details>
       <details>
-        <summary>Do I need to create an account?</summary>
-        <p>No. Send a booking request and we'll confirm the details with you by phone, text or email.</p>
+        <summary>What if my frames are bent or missing?</summary>
+        <p>Mention it when we text you. The pro can price a new frame separately, and you can say no.</p>
       </details>
       <details>
-        <summary>When will the coming-soon services launch?</summary>
-        <p>As soon as enough neighbors ask for them. <a href="#vote">Vote for the services you want</a> and you'll be the first to know.</p>
+        <summary>I'm not in Torrey Highlands. Can I join?</summary>
+        <p>Yes, save a spot with your street anyway. When enough homes near you are in, we'll plan a Screen Day there.</p>
       </details>
     </div>
   </div>
@@ -263,11 +221,12 @@
     <div class="postcard reveal">
       <span class="stamp" aria-hidden="true">{{icon:mark}}</span>
       <div>
-        <h2>Let's get your home on the list.</h2>
-        <p class="lede">Book a service in about a minute, or call or text us at {{phone}}.</p>
-        <div class="btn-row"><a class="btn btn-primary" href="/book/">Book a service</a><a class="text-link" href="/contact/">Ask a question</a></div>
+        <h2>Know a house with torn screens?</h2>
+        <p class="lede">It takes {{homes}} homes. Send this to the neighbor you're thinking of.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="sms:?&amp;body=Want%20to%20get%20our%20window%20screens%20fixed%20together%3F%20One%20pro%20does%20several%20homes%20in%20one%20trip%3A%20https%3A%2F%2Fneighborhoodperks.com">Text a neighbor</a><a class="text-link" href="#save">Save my own spot</a></div>
       </div>
-      <div class="postcard-art">{{icon:art-walk}}</div>
+      <div class="postcard-art">{{icon:art-screen}}</div>
     </div>
+    <p class="pro-line">Do you repair screens? <a href="/providers/">Work with us</a>: several homes, one neighborhood, one day.</p>
   </div>
 </section>

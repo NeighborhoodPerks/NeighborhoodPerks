@@ -596,3 +596,16 @@ p { margin: 0 0 1em; }
 .soon-list dd { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .soon-list dd span { padding: 6px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: .93rem; color: var(--ink-soft); }
 @media (max-width: 620px) { .soon-list > div { grid-template-columns: 1fr; } }
+
+/* Homepage: Screen Day */
+.hero-note { margin: 24px 0 0; font-weight: 600; color: var(--ink-soft); }
+.save-photo { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px; margin-top: 28px; }
+@media (max-width: 860px) { .save-photo { display: none; } }
+.save-days { margin: 22px 0; }
+.save-days .label { font-weight: 700; margin-bottom: 12px; }
+#save a[href^="sms"] { white-space: nowrap; }
+.also { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.also .photo-card-img { margin: 0; }
+.also .btn-row { margin-top: 24px; }
+@media (max-width: 760px) { .also { grid-template-columns: 1fr; } }
+.pro-line { margin: 32px 0 0; text-align: center; color: var(--ink-soft); }
